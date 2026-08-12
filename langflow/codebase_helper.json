@@ -1,0 +1,64 @@
+{
+  "name": "codebase_helper_react",
+  "description": "Langflow mirror of the LangGraph ReAct codebase agent",
+  "data": {
+    "nodes": [
+      {
+        "id": "chat_input",
+        "type": "ChatInput",
+        "data": {"display_name": "User Question"}
+      },
+      {
+        "id": "nltk_normalize",
+        "type": "Prompt",
+        "data": {
+          "display_name": "NLTK Normalize (conceptual)",
+          "template": "Normalized query for retrieval"
+        }
+      },
+      {
+        "id": "search_code",
+        "type": "Tool",
+        "data": {"display_name": "search_code", "name": "search_code"}
+      },
+      {
+        "id": "read_file",
+        "type": "Tool",
+        "data": {"display_name": "read_file", "name": "read_file"}
+      },
+      {
+        "id": "list_dir",
+        "type": "Tool",
+        "data": {"display_name": "list_dir", "name": "list_dir"}
+      },
+      {
+        "id": "azure_openai",
+        "type": "AzureOpenAIModel",
+        "data": {"display_name": "Azure OpenAI Chat"}
+      },
+      {
+        "id": "agent",
+        "type": "Agent",
+        "data": {
+          "display_name": "ReAct Agent",
+          "system_prompt": "Use tools to search and read code. Return structured citations."
+        }
+      },
+      {
+        "id": "structured_out",
+        "type": "ChatOutput",
+        "data": {"display_name": "Structured Answer"}
+      }
+    ],
+    "edges": [
+      {"source": "chat_input", "target": "agent"},
+      {"source": "nltk_normalize", "target": "agent"},
+      {"source": "search_code", "target": "agent"},
+      {"source": "read_file", "target": "agent"},
+      {"source": "list_dir", "target": "agent"},
+      {"source": "azure_openai", "target": "agent"},
+      {"source": "agent", "target": "structured_out"}
+    ]
+  },
+  "notes": "Import into Langflow and wire credentials. Mirrors scripts/run_agent.py graph."
+}

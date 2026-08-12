@@ -1,0 +1,37 @@
+[project]
+name = "codebase-helper"
+version = "0.1.0"
+description = "Codebase Helper — RAG + ReAct agent over a repo (Azure AI Search)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "spacy>=3.7",
+  "nltk>=3.8",
+  "pydantic>=2.0",
+  "pydantic-settings>=2.0",
+  "python-dotenv>=1.0",
+  "typer>=0.12",
+  "rich>=13.0",
+  "numpy>=1.26",
+  "faiss-cpu>=1.8",
+  "openai>=1.40",
+  "azure-search-documents>=11.6",
+  "azure-identity>=1.17",
+  "torch>=2.2",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "langchain>=0.3",
+  "langchain-core>=0.3",
+  "langchain-openai>=0.2",
+  "langgraph>=0.2",
+]
+
+[project.optional-dependencies]
+aml = ["azure-ai-ml>=1.18"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

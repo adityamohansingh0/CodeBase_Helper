@@ -1,0 +1,8 @@
+{"query": "how does authentication work", "chunk": "def authenticate(store, username, password): return record.password_hash == hash_password(password)", "label": 1}
+{"query": "how does authentication work", "chunk": "def health(): return {status: ok}", "label": 0}
+{"query": "where is password hashed", "chunk": "def hash_password(password): return hashlib.sha256(password.encode()).hexdigest()", "label": 1}
+{"query": "where is password hashed", "chunk": "def list_usernames(self): return sorted(self._users)", "label": 0}
+{"query": "how are users stored", "chunk": "class UserStore: self._users = {}", "label": 1}
+{"query": "how are users stored", "chunk": "@app.get('/health')", "label": 0}
+{"query": "login endpoint", "chunk": "@app.post('/login') def login(body): authenticate(...)", "label": 1}
+{"query": "login endpoint", "chunk": "def hash_password(password): ...", "label": 0}
